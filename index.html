@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Study Cards</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Study Cards home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Study Cards</span>
+        </a>
+        <div class="topbar-tools">
+          <label class="sr-only" for="theme-select">Choose a theme</label>
+          <select id="theme-select" class="theme-select" aria-label="Choose a color theme">
+            <option value="system">System (auto)</option>
+            <option value="sage">Sage</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="lavender">Lavender</option>
+          </select>
+          <span class="storage-note"><span class="status-dot" aria-hidden="true"></span> Saved in this browser</span>
+        </div>
+      </header>
+
+      <section id="library-view" class="view" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">YOUR STUDY SPACE</p>
+          <h1 id="page-title">Every class, in its own place.</h1>
+          <p class="intro-copy">Organize your study sets by class, then practice each one at your own pace.</p>
+        </div>
+
+        <section class="panel organization-panel" aria-labelledby="organization-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">KEEP IT ORGANIZED</p>
+              <h2 id="organization-title">Classes &amp; sets</h2>
+            </div>
+            <span class="format-tag">Your study space</span>
+          </div>
+          <div class="organization-grid">
+            <div class="organization-control">
+              <label for="class-select">Class folder</label>
+              <select id="class-select" aria-label="Select a class folder"></select>
+              <form id="class-form" class="create-form">
+                <label class="sr-only" for="new-class-input">New class folder name</label>
+                <input id="new-class-input" name="className" type="text" maxlength="60" placeholder="Add a class folder" required>
+                <button class="button button-small" type="submit">Add class</button>
+              </form>
+            </div>
+            <div class="organization-control">
+              <label for="set-select">Study set</label>
+              <select id="set-select" aria-label="Select a study set"></select>
+              <form id="set-form" class="create-form">
+                <label class="sr-only" for="new-set-input">New study set name</label>
+                <input id="new-set-input" name="setName" type="text" maxlength="60" placeholder="Add a study set" required>
+                <button class="button button-small" type="submit">Add set</button>
+              </form>
+            </div>
+          </div>
+          <p id="organization-status" class="form-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel stats-panel" aria-labelledby="stats-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR PROGRESS</p><h2 id="stats-title">Growth over time</h2></div>
+            <span class="format-tag">By class &amp; study set</span>
+          </div>
+          <div id="stats-content" class="stats-content" aria-live="polite"></div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel editor-panel" aria-labelledby="create-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">BUILD YOUR SET</p>
+                <h2 id="create-title">Add a card</h2>
+              </div>
+              <label class="sr-only" for="card-type-select">Card format</label>
+              <select id="card-type-select" class="type-select">
+                <option value="free-response">Free response</option>
+                <option value="multiple-choice">Multiple choice</option>
+              </select>
+            </div>
+
+            <p id="no-set-message" class="no-set-message" hidden>Create a study set in this class before adding cards.</p>
+            <form id="card-form">
+              <label for="question-input">Question</label>
+              <textarea id="question-input" name="question" rows="3" placeholder="What do you want to remember?" required></textarea>
+
+              <div id="free-response-fields">
+                <label for="answer-input">Answer</label>
+                <textarea id="answer-input" name="answer" rows="3" placeholder="Write the answer you’ll compare against." required></textarea>
+              </div>
+
+              <div id="multiple-choice-fields" hidden>
+                <p class="choice-help">Add four options, then select the circle beside the correct answer.</p>
+                <div class="choice-entry-list">
+                  <label class="choice-entry" for="choice-0">
+                    <input type="radio" name="correct-choice" value="0" required checked aria-label="Mark option A as correct">
+                    <span class="choice-letter">A</span>
+                    <input id="choice-0" class="choice-input" name="choice0" type="text" placeholder="Option A" required disabled>
+                  </label>
+                  <label class="choice-entry" for="choice-1">
+                    <input type="radio" name="correct-choice" value="1" aria-label="Mark option B as correct" disabled>
+                    <span class="choice-letter">B</span>
+                    <input id="choice-1" class="choice-input" name="choice1" type="text" placeholder="Option B" required disabled>
+                  </label>
+                  <label class="choice-entry" for="choice-2">
+                    <input type="radio" name="correct-choice" value="2" aria-label="Mark option C as correct" disabled>
+                    <span class="choice-letter">C</span>
+                    <input id="choice-2" class="choice-input" name="choice2" type="text" placeholder="Option C" required disabled>
+                  </label>
+                  <label class="choice-entry" for="choice-3">
+                    <input type="radio" name="correct-choice" value="3" aria-label="Mark option D as correct" disabled>
+                    <span class="choice-letter">D</span>
+                    <input id="choice-3" class="choice-input" name="choice3" type="text" placeholder="Option D" required disabled>
+                  </label>
+                </div>
+              </div>
+
+              <button class="button button-primary add-button" type="submit">
+                <span aria-hidden="true">＋</span> Add card
+              </button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel set-panel" aria-labelledby="set-title">
+            <div class="panel-heading set-heading">
+              <div>
+                <p class="eyebrow">CURRENT SET</p>
+                <h2 id="set-title">My Flashcards</h2>
+              </div>
+              <span id="card-count" class="count-pill">0 cards</span>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <h3>Your set starts here</h3>
+              <p>Add a question and answer to create your first card.</p>
+            </div>
+            <ol id="card-list" class="card-list" aria-label="Cards in the selected study set" hidden></ol>
+
+            <div class="set-footer">
+              <p id="set-hint">Add at least one card to start a quiz.</p>
+              <div class="set-actions">
+                <label class="shuffle-toggle" for="shuffle-cards">
+                  <input id="shuffle-cards" type="checkbox" disabled>
+                  <span>Shuffle cards</span>
+                </label>
+                <button id="start-quiz-button" class="button button-dark" type="button" disabled>Start a quiz <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <footer class="page-footer">A simple space to practice what matters.</footer>
+      </section>
+
+      <section id="quiz-view" class="view quiz-view" aria-labelledby="quiz-title" hidden>
+        <button id="back-to-library" class="back-link" type="button"><span aria-hidden="true">←</span> Back to cards</button>
+
+        <div id="question-stage" class="quiz-stage">
+          <div class="quiz-topline">
+            <div>
+              <p id="quiz-context" class="eyebrow">MY FLASHCARDS</p>
+              <h1 id="quiz-title">Quiz time</h1>
+            </div>
+            <span id="quiz-progress" class="count-pill">Card 1 of 1</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+
+          <article class="question-card">
+            <p class="eyebrow">YOUR QUESTION</p>
+            <p id="quiz-question" class="quiz-question"></p>
+            <div id="answer-area" class="answer-area" hidden>
+              <p class="eyebrow">SAVED ANSWER</p>
+              <p id="quiz-answer" class="quiz-answer"></p>
+            </div>
+            <button id="reveal-answer" class="button button-primary" type="button">Reveal answer</button>
+            <div id="self-grade-controls" class="self-grade-controls" hidden>
+              <p>How did you do?</p>
+              <div class="grade-buttons">
+                <button id="mark-incorrect" class="button button-outline" type="button">I missed it</button>
+                <button id="mark-correct" class="button button-correct" type="button">I got it</button>
+              </div>
+            </div>
+            <div id="multiple-choice-quiz" class="multiple-choice-quiz" hidden>
+              <p class="quiz-instruction">Choose the best answer.</p>
+              <div id="quiz-choice-list" class="quiz-choice-list"></div>
+              <p id="choice-feedback" class="choice-feedback" role="status" aria-live="polite" hidden></p>
+              <button id="submit-choice-answer" class="button button-primary" type="button" disabled>Check answer</button>
+              <button id="continue-choice-quiz" class="button button-dark" type="button" hidden>Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+
+        <section id="results-stage" class="results-stage" aria-labelledby="results-title" hidden>
+          <div class="result-icon" aria-hidden="true">✓</div>
+          <p class="eyebrow">QUIZ COMPLETE</p>
+          <h1 id="results-title">Nice work showing up.</h1>
+          <p id="score-summary" class="score-summary"></p>
+          <p id="score-percent" class="score-percent"></p>
+          <p id="all-correct-message" class="all-correct-message" hidden>No missed cards to review. Great work!</p>
+          <section id="missed-review" class="missed-review" aria-labelledby="missed-review-title" hidden>
+            <div class="missed-review-heading">
+              <div>
+                <p class="eyebrow">KEEP PRACTICING</p>
+                <h2 id="missed-review-title">Review missed cards</h2>
+              </div>
+              <span id="missed-count" class="count-pill"></span>
+            </div>
+            <ol id="missed-card-list" class="missed-card-list"></ol>
+          </section>
+          <button id="finish-quiz" class="button button-dark" type="button">Back to my cards <span aria-hidden="true">→</span></button>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
